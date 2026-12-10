@@ -123,6 +123,9 @@ QVariant QCupsPrintEngine::property(PrintEnginePropertyKey key) const
 
     QVariant ret;
     switch (int(key)) {
+    case PPK_SupportedResolutions:
+        ret = m_printDevice.supportedResolutions();
+        break;
     case PPK_SupportsMultipleCopies:
         // CUPS server always supports multiple copies, even if individual m_printDevice doesn't
         ret = true;
